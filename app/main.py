@@ -12,7 +12,7 @@ from app.services.exceptions import (
     NotFoundError,
     ConflictError,
     ValidationError,
-    ForbiddenError
+    ForbiddenError, UnauthorizedError
 )
 
 
@@ -42,6 +42,10 @@ async def validation_error(_:Request, exc: ValidationError) -> JSONResponse:
 @app.exception_handler(ForbiddenError)
 async def forbidden_error(_:Request, exc: ForbiddenError) -> JSONResponse:
     return JSONResponse(status_code=403, content={"detail": exc.message})
+
+@app.exception_handler(UnauthorizedError)
+async def unauthorized_error(_:Request, exc: UnauthorizedError) -> JSONResponse:
+    return JSONResponse(status_code=401, content={"detail": exc.message})
 
 
 
