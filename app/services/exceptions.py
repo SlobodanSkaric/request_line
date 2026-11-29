@@ -22,5 +22,10 @@ class ForbiddenError(ServiceException):
         self.message = message
         super().__init__(message)
 
+class UnauthorizedError(ServiceException):
+    def __init__(self, message: str = "Invalid credentials") -> None:
+        self.message = message
+        super().__init__(message)
+
 
 """Return Exceptions because same service call works,cli etc"""
