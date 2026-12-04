@@ -5,3 +5,5 @@ __pycache__/
 .idea/
 .pytest_cache/
 .ruff_cache/
+LOCAL_AI_GUIDELINES.md
+.cursor/rules/local-ai-guidelines.mdc

@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
+from app.api.auth import router as auth_router
 from app.api.health import router as health_router
 from app.api.users import router as users_router
 from app.core.config import get_settings
@@ -45,7 +46,7 @@ async def forbidden_error(_:Request, exc: ForbiddenError) -> JSONResponse:
 
 @app.exception_handler(UnauthorizedError)
 async def unauthorized_error(_:Request, exc: UnauthorizedError) -> JSONResponse:
-    return JSONResponse(status_code=401, content={"detail": exc.message})
+    return JSONResponse(status_code=401, content={"detail": exc.message}, headers={"WWW-Authenticate": "Bearer"})
 
 
 
@@ -53,3 +54,4 @@ async def unauthorized_error(_:Request, exc: UnauthorizedError) -> JSONResponse:
 
 app.include_router(health_router)
 app.include_router(users_router)
+app.include_router(auth_router)
