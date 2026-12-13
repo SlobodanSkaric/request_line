@@ -1,0 +1,17 @@
+venv/
+.git/
+.idea/
+.cursor/
+.ruff_cache/
+.pytest_cache/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+LOCAL_AI_GUIDELINES.md
+README.md
+migration.sql
+Dockerfile
+docker-compose*.yml
+.dockerignore

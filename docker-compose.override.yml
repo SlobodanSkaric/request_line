@@ -1,0 +1,12 @@
+# Automatski se ucitava lokalno (docker compose up). Na serveru koristi samo:
+#   docker compose -f docker-compose.yml up -d
+# Portovi su vezani na 127.0.0.1 - baza i redis nisu dostupni sa mreze.
+
+services:
+  db:
+    ports:
+      - "127.0.0.1:5433:5432"
+
+  redis:
+    ports:
+      - "127.0.0.1:6380:6379"
