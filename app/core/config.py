@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     postgres_user: str
     postgres_password: str
     postgres_db: str
+    postgres_sslmode: str | None = None
 
     db_pool_size: int = 5
     db_max_overflow: int = 10
@@ -32,7 +33,8 @@ class Settings(BaseSettings):
     refresh_token_expire_minutes: int = 45
     jwt_algorithm: str = "HS256"
 
-    def _database_url(self, driver: str) -> URL:
+    def _database_url(self, driver: str, ssl_param: str) -> URL:
+        query = {ssl_param: self.postgres_sslmode} if self.postgres_sslmode else {}
         return URL.create(
             drivername=driver,
             username=self.postgres_user,
@@ -40,15 +42,16 @@ class Settings(BaseSettings):
             host=self.postgres_host,
             port=self.postgres_port,
             database=self.postgres_db,
+            query=query,
         )
 
     @property
     def async_database_url(self) -> URL:
-        return self._database_url("postgresql+asyncpg")
+        return self._database_url("postgresql+asyncpg", "ssl")
 
     @property
     def sync_database_url(self) -> URL:
-        return self._database_url("postgresql+psycopg2")
+        return self._database_url("postgresql+psycopg2", "sslmode")
 
 
 @lru_cache
