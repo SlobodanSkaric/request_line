@@ -4,6 +4,7 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+
 class RequestTypeRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

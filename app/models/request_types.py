@@ -2,10 +2,11 @@ import uuid
 from decimal import Decimal
 
 from sqlalchemy import CheckConstraint, Numeric, String, Text, Uuid, false, true
-from sqlalchemy.orm import Mapped,mapped_column
+from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
 from app.db.mixins import TimestampsMixins
+
 
 class RequestTypes(TimestampsMixins, Base):
     __tablename__ = 'request_types'

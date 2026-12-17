@@ -3,7 +3,7 @@ from datetime import datetime
 from typing import TYPE_CHECKING
 
 from sqlalchemy import (
-CheckConstraint,
+    CheckConstraint,
     DateTime,
     Enum,
     ForeignKey,
@@ -13,15 +13,14 @@ CheckConstraint,
     Uuid,
     func,
 )
-
-from  sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
 from app.models.requests import RequestStatus
 
 if TYPE_CHECKING:
-    from app.models.users import Users
     from app.models.requests import Requests
+    from app.models.users import Users
 
 def _status_enum() -> Enum:
     return Enum(

@@ -9,6 +9,7 @@ from app.models.users import Users
 from app.schemas.users import UserCreate
 from app.services.exceptions import ConflictError, NotFoundError
 
+
 async def register_user(session: AsyncSession, user_datas: UserCreate) -> Users:
         user = Users(
             email=user_datas.email,

@@ -1,7 +1,7 @@
 from fastapi import APIRouter, status
 
-from app.api.deps import SessionDep, CurrentUser
-from app.schemas.users import UserCreate,UserRead
+from app.api.deps import CurrentUser, SessionDep
+from app.schemas.users import UserCreate, UserRead
 from app.services.users import register_user
 
 router = APIRouter(prefix="/users", tags=["users"])

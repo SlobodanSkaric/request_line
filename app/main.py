@@ -10,10 +10,11 @@ from app.api.users import router as users_router
 from app.core.config import get_settings
 from app.db.session import engine
 from app.services.exceptions import (
-    NotFoundError,
     ConflictError,
+    ForbiddenError,
+    NotFoundError,
+    UnauthorizedError,
     ValidationError,
-    ForbiddenError, UnauthorizedError
 )
 
 

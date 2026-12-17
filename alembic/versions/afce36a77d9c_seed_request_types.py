@@ -5,18 +5,19 @@ Revises: a4bbd3391e7a
 Create Date: 2026-11-12 10:07:51.137558
 
 """
-from typing import Sequence, Union
+import uuid
+from collections.abc import Sequence
+from decimal import Decimal
+
+import sqlalchemy as sa
 
 from alembic import op
-import sqlalchemy as sa
-import uuid
-from decimal import Decimal
 
 # revision identifiers, used by Alembic.
 revision: str = 'afce36a77d9c'
-down_revision: Union[str, Sequence[str], None] = 'a4bbd3391e7a'
-branch_labels: Union[str, Sequence[str], None] = None
-depends_on: Union[str, Sequence[str], None] = None
+down_revision: str | Sequence[str] | None = 'a4bbd3391e7a'
+branch_labels: str | Sequence[str] | None = None
+depends_on: str | Sequence[str] | None = None
 
 request_types = sa.table(
     "request_types",

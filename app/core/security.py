@@ -1,11 +1,11 @@
-from pwdlib import PasswordHash
 import hashlib
 import secrets
 import uuid
-from datetime import datetime, timedelta, UTC
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import jwt
+from pwdlib import PasswordHash
 
 from app.core.config import get_settings
 

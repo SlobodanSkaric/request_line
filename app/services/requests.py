@@ -1,12 +1,14 @@
 import uuid
 from datetime import UTC, datetime
+
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
+
 from app.models.request_status_history import RequestStatusHistory
 from app.models.request_types import RequestTypes
-from app.models.requests import RequestStatus, Requests
+from app.models.requests import Requests, RequestStatus
 from app.models.users import UserRoles, Users
 from app.schemas.requests import RequestCreate, RequestDecision
 from app.services.exceptions import (
@@ -15,6 +17,7 @@ from app.services.exceptions import (
     NotFoundError,
     ValidationError,
 )
+
 ALLOWED_TRANSITIONS: dict[RequestStatus, set[RequestStatus]] = {
     RequestStatus.RECEIVED: {RequestStatus.PROCESSING, RequestStatus.CANCELLED},
     RequestStatus.PROCESSING: {

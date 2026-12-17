@@ -2,10 +2,11 @@ import uuid
 from enum import StrEnum
 
 from sqlalchemy import Enum, String, Uuid, true
-from sqlalchemy.orm import  Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
 from app.db.mixins import TimestampsMixins
+
 
 class UserRoles(StrEnum):
     ADMIN = 'admin'

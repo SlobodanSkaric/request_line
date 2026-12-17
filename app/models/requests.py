@@ -2,26 +2,25 @@ import uuid
 from datetime import datetime
 from decimal import Decimal
 from enum import StrEnum
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, ClassVar
 
 from sqlalchemy import (
-CheckConstraint,
-DateTime,
-Enum,
-ForeignKey,
-Index,
-Numeric,
-String,
-Text,
-UniqueConstraint,
-Uuid,
-text
+    CheckConstraint,
+    DateTime,
+    Enum,
+    ForeignKey,
+    Index,
+    Numeric,
+    String,
+    Text,
+    UniqueConstraint,
+    Uuid,
+    text,
 )
-
 from sqlalchemy.orm import Mapped, mapped_column, relationship
+
 from app.db.base import Base
 from app.db.mixins import TimestampsMixins
-
 
 if TYPE_CHECKING:
     from app.models.request_types import RequestTypes
@@ -79,6 +78,6 @@ class Requests(TimestampsMixins, Base):
     request_type: Mapped["RequestTypes"] = relationship(foreign_keys=[request_type_id], lazy="raise")
     decided_by: Mapped["Users | None"] = relationship(foreign_keys=[decided_by_id], lazy="raise")
 
-    __mapper_args__ = {"version_id_col": version}
+    __mapper_args__: ClassVar[dict] = {"version_id_col": version}
 
 

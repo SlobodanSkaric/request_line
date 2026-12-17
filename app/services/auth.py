@@ -1,6 +1,6 @@
-from datetime import  UTC,datetime
+from datetime import UTC, datetime
 
-from sqlalchemy import select,update
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -10,13 +10,14 @@ from app.core.security import (
     generate_refresh_token,
     hash_token,
     refresh_token_expires_at,
-    verify_password
+    verify_password,
 )
 from app.models.refresh_tokens import RefreshToken
 from app.models.users import Users
-from app.schemas.auth import LoginRequest,TokenResponse
+from app.schemas.auth import LoginRequest, TokenResponse
 from app.services.exceptions import UnauthorizedError
 from app.services.users import get_user_by_email
+
 
 def _token_response(*, access_token: str, refresh_token: str) -> TokenResponse:
     settings = get_settings()

@@ -1,7 +1,7 @@
-from fastapi import APIRouter,status
-from app.api.deps import SessionDep
-from app.schemas import TokenResponse, LoginRequest, RefreshRequest
+from fastapi import APIRouter, status
 
+from app.api.deps import SessionDep
+from app.schemas import LoginRequest, RefreshRequest, TokenResponse
 from app.services import auth as auth_serv
 
 router = APIRouter(prefix="/auth", tags=["auth"])
