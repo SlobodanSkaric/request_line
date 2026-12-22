@@ -25,6 +25,9 @@ jobs:
     needs: lint
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
+    outputs:
+      image: ${{ steps.meta.outputs.image }}
+      sha_tag: ${{ steps.meta.outputs.sha_tag }}
     steps:
       - uses: actions/checkout@v4
 
@@ -44,6 +47,7 @@ jobs:
           BRANCH=${{ github.ref_name }}
           {
             echo "image=$IMAGE"
+            echo "sha_tag=sha-${SHORT_SHA}"
             echo "tags=${IMAGE}:${BRANCH},${IMAGE}:${BRANCH}-${SHORT_SHA},${IMAGE}:sha-${SHORT_SHA}"
           } >> "$GITHUB_OUTPUT"
 
@@ -53,3 +57,46 @@ jobs:
           context: .
           push: true
           tags: ${{ steps.meta.outputs.tags }}
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: ${{ github.ref_name }}
+    concurrency:
+      group: deploy-${{ github.ref_name }}
+      cancel-in-progress: false
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      RESOURCE_GROUP: rg-requestline-dev
+      APP_NAME: ca-requestline-${{ github.ref_name }}
+      IMAGE: ${{ needs.build.outputs.image }}:${{ needs.build.outputs.sha_tag }}
+    steps:
+      - name: Azure login (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy new image
+        run: |
+          az config set extension.use_dynamic_install=yes_without_prompt
+          az containerapp update \
+            --name "$APP_NAME" \
+            --resource-group "$RESOURCE_GROUP" \
+            --image "$IMAGE"
+
+      - name: Smoke test
+        run: |
+          FQDN=$(az containerapp show --name "$APP_NAME" --resource-group "$RESOURCE_GROUP" \
+            --query properties.configuration.ingress.fqdn -o tsv)
+          for i in $(seq 1 10); do
+            if curl -fsS --max-time 30 "https://$FQDN/health/db"; then
+              echo; echo "OK: https://$FQDN"; exit 0
+            fi
+            echo "Attempt $i failed, retrying..."; sleep 10
+          done
+          exit 1
