@@ -1,6 +1,6 @@
-# Bazni compose (koristi se i na serveru):
+# Base compose (also used on the server):
 #   docker compose -f docker-compose.yml up -d --build
-# Lokalno se automatski dodaje docker-compose.override.yml (izlaže portove baze i redisa).
+# Locally, docker-compose.override.yml is loaded automatically (exposes DB and Redis ports).
 
 services:
   db:
@@ -32,7 +32,7 @@ services:
       retries: 10
     networks: [backend]
 
-  # Jednokratni job: primeni Alembic migracije pa izadje.
+  # One-shot job: apply Alembic migrations, then exit.
   migrate:
     build: .
     image: fastapi81-app:${APP_TAG:-local}
@@ -67,7 +67,7 @@ services:
       - "${APP_PORT:-8000}:8000"
     networks: [backend]
 
-  # Kasnije (Kafka) - dodati kao poseban servis kad zatreba, npr. apache/kafka u KRaft modu.
+  # Later (Kafka) — add as a separate service when needed, e.g. apache/kafka in KRaft mode.
 
 volumes:
   pgdata:
