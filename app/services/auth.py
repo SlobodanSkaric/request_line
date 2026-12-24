@@ -92,7 +92,7 @@ async def refresh(sessions: AsyncSession, row_refresh_token: str) -> TokenRespon
 
 
 
-    #Rotations
+    # Token rotation: issue a new pair and revoke the previous refresh token.
     new_access_token = create_access_token(user_id=user.id, role=user.role.value)
     new_refresh_token = generate_refresh_token()
     new_row = RefreshToken(
