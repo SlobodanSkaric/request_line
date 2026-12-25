@@ -1,5 +1,4 @@
 from fastapi import APIRouter
-from sqlalchemy.testing.pickleable import User
 
 from app.api.deps import CurrentUser,SessionDep
 from app.schemas.request_types import RequestTypeRead
