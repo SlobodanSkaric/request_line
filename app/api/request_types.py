@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from app.api.deps import CurrentUser,SessionDep
+from app.api.deps import CurrentUser, SessionDep
 from app.schemas.request_types import RequestTypeRead
 from app.services.request_types import list_request_types
 
