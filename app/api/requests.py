@@ -5,7 +5,9 @@ from fastapi import APIRouter, status
 from app.api.deps import CurrentUser, SessionDep
 from app.schemas.requests import RequestCreate, RequestRead
 from app.services.requests import create_request as create_request_service
-from app.services.requests import get_request_for_actors as get_request_for_actors_service
+from app.services.requests import (
+    get_request_for_actors as get_request_for_actors_service,
+)
 
 router = APIRouter(prefix="/requests", tags=["Requests"])
 
