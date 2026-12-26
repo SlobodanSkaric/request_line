@@ -7,6 +7,7 @@ from fastapi.responses import JSONResponse
 from app.api.auth import router as auth_router
 from app.api.health import router as health_router
 from app.api.request_types import router as read_request_types_router
+from app.api.requests import router as adds_request_types_router
 from app.api.users import router as users_router
 from app.core.config import get_settings
 from app.db.session import engine
@@ -58,3 +59,4 @@ app.include_router(health_router)
 app.include_router(users_router)
 app.include_router(auth_router)
 app.include_router(read_request_types_router)
+app.include_router(adds_request_types_router)
