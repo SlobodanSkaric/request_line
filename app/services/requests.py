@@ -54,22 +54,20 @@ async def create_request(session: AsyncSession, *, requester: Users, data: Reque
         status=RequestStatus.RECEIVED,
     )
     session.add(request)
-    await session.flush()
-
-    request_history = RequestStatusHistory(
-        request_id=request.id,
-        from_status=None,
-        to_status=RequestStatus.RECEIVED,
-        changed_by_id=requester.id,
-        source="api",
-        reason=None,
-    )
-
-    session.add(request_history)
-    await session.flush()
-
     try:
-        await  session.commit()
+        await session.flush()
+        session.add(
+            RequestStatusHistory(
+                request_id=request.id,
+                from_status=None,
+                to_status=RequestStatus.RECEIVED,
+                changed_by_id=requester.id,
+                source="api",
+                reason=None,
+            )
+        )
+        await session.flush()
+        await session.commit()
     except IntegrityError as e:
         await session.rollback()
         raise  ConflictError("Duplicate idempotency key for this user") from e
@@ -137,3 +135,17 @@ async def decide_request(session: AsyncSession, *, request_id: uuid.UUID, actor:
         source="api",
         reason=data.reason,
     )
+
+
+def can_view_request(actor: Users, request: Requests) -> bool:
+    if actor.role in {UserRoles.ADMIN, UserRoles.APPROVER}:
+        return True
+    return request.requester_id == actor.id
+
+
+async def get_request_for_actors(session: AsyncSession, *, request_id: uuid.UUID, actor: Users) -> Requests:
+    request = await get_request(session, request_id=request_id)
+    if not  can_view_request(actor,request):
+        raise ForbiddenError("Cannot view request")
+    return request
+
