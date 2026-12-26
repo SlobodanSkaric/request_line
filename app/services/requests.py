@@ -54,22 +54,20 @@ async def create_request(session: AsyncSession, *, requester: Users, data: Reque
         status=RequestStatus.RECEIVED,
     )
     session.add(request)
-    await session.flush()
-
-    request_history = RequestStatusHistory(
-        request_id=request.id,
-        from_status=None,
-        to_status=RequestStatus.RECEIVED,
-        changed_by_id=requester.id,
-        source="api",
-        reason=None,
-    )
-
-    session.add(request_history)
-    await session.flush()
-
     try:
-        await  session.commit()
+        await session.flush()
+        session.add(
+            RequestStatusHistory(
+                request_id=request.id,
+                from_status=None,
+                to_status=RequestStatus.RECEIVED,
+                changed_by_id=requester.id,
+                source="api",
+                reason=None,
+            )
+        )
+        await session.flush()
+        await session.commit()
     except IntegrityError as e:
         await session.rollback()
         raise  ConflictError("Duplicate idempotency key for this user") from e
